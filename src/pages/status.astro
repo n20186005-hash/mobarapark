@@ -1,0 +1,117 @@
+---
+import SubpageLayout from "../layouts/SubpageLayout.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import StatusNotice from "../components/StatusNotice.astro";
+import { parkStatus } from "../data/status";
+import { entity } from "../data/park";
+
+const faqs = [
+  {
+    q: "茂原公園はいつ再開しますか？",
+    a: "再開時期は未定です。2026年9月22日から台風25号の影響による土砂崩れや倒木のため、全面立入禁止が続いています。最新情報は茂原市公式サイトのお知らせをご確認ください。",
+  },
+  {
+    q: "立入禁止の理由は何ですか？",
+    a: "台風25号の通過に伴う土砂崩れや樹木の倒伏が園内で確認されたため、安全確保のために全面立入禁止となっています。",
+  },
+  {
+    q: "駐車場やトイレは使えますか？",
+    a: "現在は園内が全面立入禁止のため、駐車場の利用も休止しています。平常時は第1・第2・中部の3か所が無料で、園内にトイレもあります。",
+  },
+  {
+    q: "最新情報はどこで確認できますか？",
+    a: "茂原市公式サイトのお知らせ（当ページの「茂原市公式のお知らせ」からリンク）で、開園状況や再開の発表をご確認いただけます。",
+  },
+] as const;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Park", "TouristAttraction"],
+      "@id": "https://mobarapark.com/#attraction",
+      name: "茂原公園",
+      url: "https://mobarapark.com",
+      sameAs: [entity.mapsShareUrl, entity.govtUrl],
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ホーム", item: "https://mobarapark.com/" },
+        { "@type": "ListItem", position: 2, name: "現在の開園状況", item: "https://mobarapark.com/status/" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<SubpageLayout
+  title="茂原公園は現在入れる？｜立入禁止・再開情報"
+  description="茂原公園は現在入園できますか？2026年9月22日から台風の影響で全面立入禁止となっています。再開時期や理由、公式発表へのリンク、情報確認日をまとめました。"
+  pathname="/status/"
+  structuredData={structuredData}
+>
+  <StatusNotice />
+
+  <section class="section-pad">
+    <div class="container-site">
+      <p class="eyebrow">PARK STATUS</p>
+      <h1 class="serif mt-5 text-balance text-[clamp(2.4rem,6vw,5rem)] font-medium leading-[1.18]">茂原公園は<br/>現在入れる？</h1>
+      <p class="mt-7 max-w-2xl text-sm leading-8 text-ink-soft">台風の影響で園内が立入禁止となっている期間、事前に状況をご確認いただくためのページです。あくまで当サイトが公開情報をまとめたもので、最終的な開園状況は茂原市公式発表を優先してください。</p>
+    </div>
+  </section>
+
+  <section class="section-pad bg-[#e9e3d8]">
+    <div class="container-site">
+      <SectionTitle eyebrow="CURRENT STATUS" title="現在の園内状況" description="以下は2026年10月14日時点の公開情報のまとめです。" />
+      <div class="mt-14 grid gap-5 lg:grid-cols-2">
+        <div class="rounded-[1.75rem] bg-[#f8f5ee] p-8">
+          <p class="text-[0.62rem] font-bold tracking-[0.16em] text-vermilion">STATUS</p>
+          <h2 class="serif mt-3 text-3xl font-semibold">全面立入禁止</h2>
+          <p class="mt-5 text-sm leading-8 text-ink-soft">{parkStatus.reason}</p>
+          <dl class="mt-8 grid gap-4 border-t border-ink/10 pt-6 text-sm">
+            <div class="flex justify-between gap-4"><dt class="text-ink/45">開始日</dt><dd class="text-right font-bold">{parkStatus.since}</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-ink/45">再開時期</dt><dd class="text-right font-bold">未定</dd></div>
+            <div class="flex justify-between gap-4"><dt class="text-ink/45">情報確認日</dt><dd class="text-right font-bold">{parkStatus.checkedAt}</dd></div>
+          </dl>
+          <a href={parkStatus.officialUrl} target="_blank" rel="noreferrer" class="mt-8 inline-flex items-center gap-3 rounded-full bg-vermilion px-6 py-3.5 text-xs font-bold text-white transition hover:bg-vermilion-dark">茂原市公式のお知らせ <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="rounded-[1.75rem] bg-[#263832] p-8 text-white">
+          <p class="text-[0.62rem] font-bold tracking-[0.16em] text-[#efb9b2]">FOR YOUR VISIT</p>
+          <h2 class="serif mt-3 text-3xl font-semibold">再開後に向けて</h2>
+          <p class="mt-5 text-sm leading-8 text-white/70">再開後は、弁天湖と朱色の弁天橋、約2,000本の桜を楽しめます。混雑が予想される桜の時期は、早い時間の到着や公共交通の利用がおすすめです。</p>
+          <ul class="mt-8 grid gap-3 text-sm text-white/85">
+            <li class="flex gap-3"><span class="text-[#efb9b2]">→</span><a href="/parking/" class="underline decoration-white/30 underline-offset-4 hover:decoration-white">駐車場ガイド（台数・入口）</a></li>
+            <li class="flex gap-3"><span class="text-[#efb9b2]">→</span><a href="/sakura/" class="underline decoration-white/30 underline-offset-4 hover:decoration-white">桜・花見ガイド（見頃・夜桜）</a></li>
+            <li class="flex gap-3"><span class="text-[#efb9b2]">→</span><a href="/" class="underline decoration-white/30 underline-offset-4 hover:decoration-white">トップへ戻る</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="mt-6 text-xs leading-6 text-ink/55">当サイトは非公式の観光ガイドです。新しい公式発表がないことをもって「確実に閉鎖が続いている」と断言するものではなく、最新状況は必ず茂原市公式サイトでご確認ください。</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container-site grid gap-14 lg:grid-cols-[.65fr_1.35fr] lg:gap-20">
+      <div>
+        <p class="eyebrow">FAQ</p><h2 class="serif mt-5 text-[clamp(2.5rem,5vw,4.5rem)] leading-tight">よくある<br/>質問。</h2><p class="mt-6 text-sm leading-7 text-ink-soft">開園状況や利用制限について、よくあるご質問をまとめました。</p>
+      </div>
+      <div class="border-t border-ink/20">
+        {faqs.map((item, index) => (
+          <details class="group border-b border-ink/20 py-1">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left"><span class="flex items-baseline gap-4"><span class="serif text-sm text-vermilion">Q{String(index + 1).padStart(2, "0")}</span><strong class="text-sm leading-6 sm:text-base">{item.q}</strong></span><span class="text-2xl font-light transition group-open:rotate-45">＋</span></summary>
+            <p class="pb-7 pl-12 pr-8 text-sm leading-8 text-ink-soft">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</SubpageLayout>

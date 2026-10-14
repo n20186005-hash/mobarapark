@@ -22,6 +22,7 @@ import { park, parking, reviews, entity } from "../data/park";
 import { transport } from "../data/guide";
 import { routes } from "../data/routes";
 import { seasons, faqs } from "../data/seasons";
+import StatusNotice from "../components/StatusNotice.astro";
 
 const heroImageUrl = "https://upload.wikimedia.org/wikipedia/commons/3/3b/%E8%8C%82%E5%8E%9F%E5%85%AC%E5%9C%92%E6%A1%9C%E9%A2%A8%E6%99%AF.JPG";
 
@@ -68,8 +69,13 @@ const structuredData = {
 };
 ---
 
-<BaseLayout structuredData={structuredData}>
+<BaseLayout
+  title="茂原公園ガイド｜現在の開園状況・駐車場・桜・アクセス"
+  description="千葉県茂原市の茂原公園を紹介。2026年9月22日から台風の影響で全面立入禁止となっています（10月14日確認）。最新の再開情報は茂原市公式発表をご確認ください。桜の見頃、無料駐車場、弁天湖、アクセス情報も掲載。"
+  structuredData={structuredData}
+>
   <Header />
+  <StatusNotice />
 
   <main id="main-content">
     <section class="relative overflow-hidden pb-14 pt-10 sm:pb-20 sm:pt-16 lg:pb-28 lg:pt-20" aria-labelledby="hero-title">
@@ -79,7 +85,7 @@ const structuredData = {
           <div class="relative z-10 reveal">
             <p class="mb-8 flex items-center gap-3 text-[0.66rem] font-bold tracking-[0.2em] text-ink/45"><span>01</span><span class="h-px w-10 bg-ink/20"></span><span>CHIBA · MOBARA</span></p>
             <h1 id="hero-title" class="serif text-balance text-[clamp(3.15rem,7vw,6.5rem)] font-medium leading-[1.12] tracking-[0.015em] text-ink">
-              朱の橋を<br/>渡れば、<br/><span class="block whitespace-nowrap text-[0.62em] text-vermilion">湖いっぱいの春。</span>
+              茂原公園<br/><span class="block whitespace-nowrap text-[0.62em] text-vermilion">湖いっぱいの春。</span>
             </h1>
             <p class="mt-8 max-w-md text-sm leading-8 text-ink-soft sm:text-base">弁天湖を囲む桜と、四季の花。茂原公園を気持ちよく歩くための小さな旅案内です。</p>
             <div class="mt-9 flex flex-wrap gap-3">
@@ -117,16 +123,16 @@ const structuredData = {
         <div class="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
           <div>
             <p class="eyebrow">TODAY’S GUIDE</p>
-            <h2 class="serif mt-5 text-[clamp(2.5rem,5vw,4.7rem)] font-medium leading-tight">今日の<br/>茂原公園。</h2>
-            <div class="mt-8 inline-flex items-center gap-3 rounded-full bg-[#d9e3d9] px-4 py-2 text-xs font-bold text-[#365247]"><span class="h-2 w-2 rounded-full bg-[#4e765d]"></span>夏の散策シーズン</div>
-            <p class="mt-6 max-w-sm text-sm leading-7 text-ink-soft">木陰の多い湖畔を中心に、涼しい朝夕の時間帯を選んで歩くのがおすすめです。</p>
+            <h2 class="serif mt-5 text-[clamp(2.5rem,5vw,4.7rem)] font-medium leading-tight">茂原公園の<br/>楽しみ方。</h2>
+            <div class="mt-8 inline-flex items-center gap-3 rounded-full bg-[#f3dedb] px-4 py-2 text-xs font-bold text-[#9f3e35]"><span class="h-2 w-2 rounded-full bg-[#9f3e35]"></span>現在：立入禁止中</div>
+            <p class="mt-6 max-w-sm text-sm leading-7 text-ink-soft">台風の影響で全面立入禁止中です。以下は平常時の見どころ（再開後の参考）です。最新の開園状況は「<a href="/status/" class="font-bold text-vermilion underline underline-offset-4">茂原公園は現在入れる？</a>」をご覧ください。</p>
           </div>
           <div class="grid gap-px overflow-hidden rounded-3xl bg-ink/10 sm:grid-cols-2">
             {[
-              ["01", "いまの季節", "夏・深緑", "水辺の木陰を選んで、朝夕の散策を。"],
-              ["02", "おすすめ滞在", "約90分", "湖畔と展望を急がず巡る目安。"],
-              ["03", "いまの見どころ", "湖畔・緑陰", "蓮、水面の光、深い木々の色。"],
-              ["04", "歩き方", "湖畔コース", "暑い時間帯の山側散策路は控えめに。"],
+              ["01", "おすすめ季節", "春・秋", "桜の満開と紅葉の季節が、特に景色が映えます。"],
+              ["02", "おすすめ滞在", "約90分", "湖畔と展望を急がず巡る目安です。"],
+              ["03", "見どころ", "弁天湖・桜", "湖を横切る朱色の橋と、2,000本の桜。"],
+              ["04", "歩き方", "湖畔コース", "舗装された湖畔園路はベビーカーにも安心です。"],
             ].map((item, index) => (
               <article class:list={["min-h-56 bg-[#f8f5ee] p-7 sm:p-9", index === 0 && "sm:rounded-tl-3xl", index === 1 && "sm:rounded-tr-3xl", index === 2 && "sm:rounded-bl-3xl", index === 3 && "sm:rounded-br-3xl"]}>
                 <div class="flex items-start justify-between"><span class="text-[0.62rem] font-bold tracking-[0.18em] text-vermilion">{item[0]}</span><span class="serif text-3xl text-ink/12">○</span></div>
@@ -267,6 +273,7 @@ const structuredData = {
               <div class="bg-[#171d1b] py-5 pr-4"><span class="block text-[0.58rem] tracking-[0.14em] text-white/70">TYPICAL SEASON</span><strong class="serif mt-2 block text-xl">3月下旬—4月上旬</strong></div>
               <div class="bg-[#171d1b] py-5 pl-5"><span class="block text-[0.58rem] tracking-[0.14em] text-white/70">TREES</span><strong class="serif mt-2 block text-xl">2,000本以上</strong></div>
             </div>
+            <a href="/sakura/" class="mt-10 inline-flex items-center gap-3 rounded-full bg-vermilion px-6 py-3.5 text-xs font-bold text-white transition hover:bg-vermilion-dark">桜の見頃・花見スポットを見る <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -363,6 +370,7 @@ const structuredData = {
               </article>
             ))}
           </div>
+          <p class="mt-8 text-sm text-ink-soft">各駐車場の入口・場所・台数の詳しい地図は<a href="/parking/" class="font-bold text-vermilion underline underline-offset-4">駐車場ガイド</a>をご覧ください。現在は園内が立入禁止のため、駐車場の利用も休止しています。</p>
         </div>
       </div>
     </section>
@@ -382,10 +390,10 @@ const structuredData = {
             </div>
           </div>
           <p class="mt-6 text-center text-xs leading-7 text-ink/70">
-            评分与评价数同步自谷歌地图（Google Maps）用户评价 · 2026 年 9 月 · <a href={reviews.mapsUrl} target="_blank" rel="noreferrer" class="font-bold text-vermilion underline underline-offset-4">点击查看谷歌地图全部评价↗</a>
+            评分与评价数同步自谷歌地图（Google Maps）用户评价 · {reviews.syncedAt} · <a href={reviews.mapsUrl} target="_blank" rel="noreferrer" class="font-bold text-vermilion underline underline-offset-4">点击查看谷歌地图全部评价↗</a>
           </p>
           <p class="mt-4 rounded-2xl bg-[#ebe5da] px-5 py-4 text-center text-[0.7rem] leading-6 text-ink/70">
-            同步自 Google 地图用户评价，同步时间 2026 年 9 月；版权归原作者与 Google 地图所有
+            同步自 Google 地图用户评价，同步时间 {reviews.syncedAt}；版权归原作者与 Google 地图所有
           </p>
           <div class="mt-6 text-center">
             <a href={reviews.mapsUrl} target="_blank" rel="noreferrer" class="inline-flex items-center justify-center gap-3 rounded-full bg-vermilion px-7 py-4 text-xs font-bold tracking-[0.08em] text-white transition hover:bg-vermilion-dark">在谷歌地图查看全部评价 <span aria-hidden="true">↗</span></a>
@@ -446,6 +454,32 @@ const structuredData = {
     </section>
 
     <Responsibility />
+
+    <section class="section-pad">
+      <div class="container-site">
+        <SectionTitle eyebrow="RELATED GUIDES" title="さらに詳しく知る" description="駐車場の台数・場所、現在の開園状況、桜の見頃。目的別のページを用意しました。" />
+        <div class="mt-16 grid gap-6 lg:grid-cols-3">
+          <a href="/status/" class="group rounded-[1.75rem] bg-[#263832] p-8 text-white transition hover:-translate-y-1">
+            <span class="text-[0.62rem] font-bold tracking-[0.16em] text-[#efb9b2]">STATUS</span>
+            <h3 class="serif mt-4 text-2xl font-semibold">現在の開園状況</h3>
+            <p class="mt-4 text-sm leading-7 text-white/70">立入禁止の理由と再開情報、公式発表へのリンクをまとめました。</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-xs font-bold text-white">詳しく見る <span class="transition group-hover:translate-x-1">→</span></span>
+          </a>
+          <a href="/parking/" class="group rounded-[1.75rem] bg-[#f3dedb] p-8 text-ink transition hover:-translate-y-1">
+            <span class="text-[0.62rem] font-bold tracking-[0.16em] text-vermilion">PARKING</span>
+            <h3 class="serif mt-4 text-2xl font-semibold">駐車場ガイド</h3>
+            <p class="mt-4 text-sm leading-7 text-ink-soft">第1・第2・中部駐車場の台数、車いす対応、入口を案内します。</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-xs font-bold text-vermilion">詳しく見る <span class="transition group-hover:translate-x-1">→</span></span>
+          </a>
+          <a href="/sakura/" class="group rounded-[1.75rem] bg-sakura/70 p-8 text-ink transition hover:-translate-y-1">
+            <span class="text-[0.62rem] font-bold tracking-[0.16em] text-vermilion-dark">SAKURA</span>
+            <h3 class="serif mt-4 text-2xl font-semibold">桜・花見ガイド</h3>
+            <p class="mt-4 text-sm leading-7 text-ink-soft">見頃、花見スポット、夜桜ライトアップ、桜まつりの情報をまとめました。</p>
+            <span class="mt-6 inline-flex items-center gap-2 text-xs font-bold text-vermilion">詳しく見る <span class="transition group-hover:translate-x-1">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <section class="relative overflow-hidden bg-vermilion px-5 py-20 text-center text-white sm:py-28">
       <div class="absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10"></div><div class="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10"></div>

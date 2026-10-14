@@ -1,0 +1,41 @@
+---
+import { parkStatus } from "../data/status";
+---
+
+{
+  parkStatus.isClosed && (
+    <section
+      class="border-b border-[#7a2b25] bg-[#9f3e35] text-white"
+      aria-label="茂原公園の立入禁止に関する重要なお知らせ"
+    >
+      <div class="container-site py-5 sm:py-6">
+        <p class="text-[0.62rem] font-bold tracking-[0.16em] text-white/80">
+          【重要】園内状況
+        </p>
+        <h2 class="serif mt-2 text-xl font-semibold sm:text-2xl">
+          {parkStatus.title}
+        </h2>
+        <p class="mt-3 max-w-3xl text-sm leading-7 text-white/90">
+          {parkStatus.reason}（{parkStatus.since} から）
+        </p>
+        <p class="mt-2 max-w-3xl text-sm leading-7 text-white/90">
+          {parkStatus.reopening}
+        </p>
+        <div class="mt-4 flex flex-wrap items-center gap-3">
+          <a
+            href={parkStatus.officialUrl}
+            target="_blank"
+            rel="noreferrer"
+            class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#9f3e35] transition hover:bg-white/90"
+          >
+            {parkStatus.officialLabel}
+            <span aria-hidden="true">↗</span>
+          </a>
+          <span class="text-xs text-white/70">
+            情報確認日：{parkStatus.checkedAt}
+          </span>
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,172 @@
+---
+import SubpageLayout from "../layouts/SubpageLayout.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import { Image } from "astro:assets";
+import { entity } from "../data/park";
+import blossomImage from "../assets/photos/mobara-cherry-blossoms.jpg";
+import springImage from "../assets/photos/mobara-spring-lake.jpg";
+import nightImage from "../assets/photos/mobara-night.jpg";
+import bridgeImage from "../assets/photos/mobara-benten-bridge.jpg";
+
+const faqs = [
+  {
+    q: "茂原公園の桜はいつ見頃ですか？",
+    a: "例年3月下旬から4月上旬が目安です。開花時期はその年の気温や天候で変わるため、訪問直前に当年の開花状況をご確認ください。",
+  },
+  {
+    q: "何本の桜がありますか？",
+    a: "園内にはソメイヨシノを中心に約2,000本以上の桜があり、「日本さくら名所100選」にも選ばれる桜の名所です。",
+  },
+  {
+    q: "夜桜のライトアップはいつありますか？",
+    a: "桜まつりの期間中に夜間のライトアップが行われます。点灯時間は例年17:00–22:00程度ですが、年の発表で変わるため、最新情報をご確認ください。",
+  },
+  {
+    q: "桜まつりはいつ開催されますか？",
+    a: "例年、桜の満開に合わせて3月下旬から4月上旬にかけて開催されます。開催日やイベント内容は毎年異なるため、茂原市観光協会などの当年の発表を確認してください。",
+  },
+  {
+    q: "満開の時期の駐車場は混みますか？",
+    a: "満開の週末は第1駐車場を中心に混雑します。早い時間の到着や、茂原駅からの徒歩・バスの利用がおすすめです。現在の開園状況は「現在の開園状況」をご確認ください。",
+  },
+] as const;
+
+const spots = [
+  { name: "弁天湖と弁天橋", text: "湖を横切る朱色の橋と桜が一度に見える、茂原公園を代表する風景。" },
+  { name: "湖南岸の散策路", text: "湖面に桜が映り込む角度が楽しめる、撮影にもおすすめの場所。" },
+  { name: "八橋（やつはし）", text: "水辺の木道から桜のトンネルを歩ける、静かな見どころ。" },
+  { name: "北側散策路・展望デッキ", text: "高台から湖と桜を一望。坂と階段があるため足元に注意。" },
+] as const;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Park", "TouristAttraction"],
+      "@id": "https://mobarapark.com/#attraction",
+      name: "茂原公園",
+      url: "https://mobarapark.com",
+      sameAs: [entity.mapsShareUrl, entity.govtUrl],
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "ホーム", item: "https://mobarapark.com/" },
+        { "@type": "ListItem", position: 2, name: "桜・花見ガイド", item: "https://mobarapark.com/sakura/" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+  ],
+};
+---
+
+<SubpageLayout
+  title="茂原公園の桜｜見頃・開花情報・花見スポット・夜桜"
+  description="茂原公園の桜の見頃（例年3月下旬〜4月上旬）、約2,000本のソメイヨシノ、弁天湖の花見スポットと夜桜ライトアップ、桜まつりの情報をまとめました。"
+  pathname="/sakura/"
+  structuredData={structuredData}
+>
+  <section class="section-pad">
+    <div class="container-site">
+      <p class="eyebrow">SAKURA</p>
+      <h1 class="serif mt-5 text-balance text-[clamp(2.4rem,6vw,5rem)] font-medium leading-[1.18]">茂原公園の桜</h1>
+      <p class="mt-7 max-w-2xl text-sm leading-8 text-ink-soft">弁天湖を囲む約2,000本の桜。「日本さくら名所100選」にも選ばれる茂原公園の花見。見頃の目安、花見スポット、夜桜のライトアップと桜まつりの情報をまとめました。</p>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-[#171d1b] text-white">
+    <div class="grid min-h-[620px] lg:grid-cols-2">
+      <div class="relative min-h-[360px] lg:min-h-full">
+        <Image src={nightImage} alt="夜桜のライトアップが湖面に映る茂原公園の弁天湖" widths={[640, 960, 1280]} sizes="(max-width: 1023px) 100vw, 50vw" format="webp" quality={82} class="absolute inset-0 h-full w-full object-cover" />
+      </div>
+      <div class="flex items-center px-5 py-16 sm:px-12 lg:px-[clamp(3rem,7vw,7rem)]">
+        <div class="max-w-xl">
+          <p class="eyebrow !text-[#e5a9a3]">BLOOM SEASON</p>
+          <h2 class="serif mt-6 text-balance text-[clamp(2.4rem,5vw,4.4rem)] font-medium leading-[1.2]">見頃は<br/>3月下旬—4月上旬</h2>
+          <p class="mt-7 text-sm leading-8 text-white/62">ソメイヨシノを中心に約2,000本以上の桜が、弁天湖の周りを春の色に染めます。開花時期は天候により前後するため、当年の開花状況を訪問直前にご確認ください。</p>
+          <div class="mt-10 grid grid-cols-2 gap-px bg-white/12">
+            <div class="bg-[#171d1b] py-5 pr-4"><span class="block text-[0.58rem] tracking-[0.14em] text-white/70">TYPICAL SEASON</span><strong class="serif mt-2 block text-xl">3月下旬—4月上旬</strong></div>
+            <div class="bg-[#171d1b] py-5 pl-5"><span class="block text-[0.58rem] tracking-[0.14em] text-white/70">TREES</span><strong class="serif mt-2 block text-xl">2,000本以上</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container-site">
+      <SectionTitle eyebrow="HANAMI SPOTS" title="花見スポットと写真の名所" description="湖と朱色の橋、水辺の木道。桜の有名所を巡るポイントです。" />
+      <div class="mt-14 grid gap-6 lg:grid-cols-2">
+        {spots.map((spot) => (
+          <article class="flex gap-5 rounded-[1.5rem] bg-[#f8f5ee] p-7">
+            <span class="serif text-3xl text-vermilion/40">✿</span>
+            <div>
+              <h2 class="serif text-2xl font-semibold">{spot.name}</h2>
+              <p class="mt-3 text-sm leading-7 text-ink-soft">{spot.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="mt-10 grid auto-rows-[220px] gap-4 sm:grid-cols-2 sm:auto-rows-[260px] lg:grid-cols-3">
+        <figure class="group relative overflow-hidden rounded-[1.5rem] lg:col-span-2">
+          <Image src={springImage} alt="桜が咲く弁天湖と朱色の弁天橋" widths={[640, 960, 1280]} sizes="(max-width: 1023px) 100vw, 66vw" format="webp" quality={80} class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]" />
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent px-6 pb-5 pt-16 text-sm font-bold text-white">弁天湖と弁天橋の桜</figcaption>
+        </figure>
+        <figure class="group relative overflow-hidden rounded-[1.5rem]">
+          <Image src={blossomImage} alt="桜の花びらが浮かぶ弁天湖と対岸の赤い橋" widths={[480, 720, 960]} sizes="(max-width: 1023px) 100vw, 33vw" format="webp" quality={80} class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]" />
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent px-6 pb-5 pt-16 text-sm font-bold text-white">花びらが流れる湖面</figcaption>
+        </figure>
+        <figure class="group relative overflow-hidden rounded-[1.5rem] lg:col-span-2">
+          <Image src={bridgeImage} alt="弁天湖の石碑と朱色の欄干、対岸の桜" widths={[640, 960, 1280]} sizes="(max-width: 1023px) 100vw, 66vw" format="webp" quality={80} class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]" />
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent px-6 pb-5 pt-16 text-sm font-bold text-white">弁天橋のたもと</figcaption>
+        </figure>
+        <figure class="group relative overflow-hidden rounded-[1.5rem]">
+          <Image src={nightImage} alt="夜桜のライトアップが湖面に映る茂原公園" widths={[480, 720, 960]} sizes="(max-width: 1023px) 100vw, 33vw" format="webp" quality={80} class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]" />
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 to-transparent px-6 pb-5 pt-16 text-sm font-bold text-white">夜桜のライトアップ</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-[#e9e3d8]">
+    <div class="container-site">
+      <SectionTitle eyebrow="NIGHT & FESTIVAL" title="夜桜と桜まつり" description="満開の季節には、弁天湖を中心に夜の花見も。" />
+      <div class="mt-14 grid gap-8 lg:grid-cols-2">
+        <article class="rounded-[1.75rem] bg-[#f8f5ee] p-8">
+          <p class="text-[0.62rem] font-bold tracking-[0.16em] text-vermilion">NIGHT SAKURA</p>
+          <h2 class="serif mt-3 text-3xl font-semibold">夜桜ライトアップ</h2>
+          <p class="mt-5 text-sm leading-8 text-ink-soft">桜まつりの期間中、弁天湖周辺で夜間のライトアップが行われます。日が沈んだあとの赤い橋と桜の反射は、昼とは違う景色です。点灯時間は例年17:00–22:00程度ですが、年の発表で変わります。</p>
+        </article>
+        <article class="rounded-[1.75rem] bg-[#263832] p-8 text-white">
+          <p class="text-[0.62rem] font-bold tracking-[0.16em] text-[#efb9b2]">SAKURA MATSURI</p>
+          <h2 class="serif mt-3 text-3xl font-semibold">茂原桜まつり</h2>
+          <p class="mt-5 text-sm leading-8 text-white/70">例年、桜の満開に合わせて3月下旬から4月上旬に開催されます。開催日やイベント内容は毎年異なるため、茂原市観光協会などの当年の発表をご確認ください。</p>
+          <a href={entity.govtUrl} target="_blank" rel="noreferrer" class="mt-8 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3.5 text-xs font-bold text-vermilion transition hover:bg-white/90">公式の花見情報を見る <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container-site grid gap-14 lg:grid-cols-[.65fr_1.35fr] lg:gap-20">
+      <div>
+        <p class="eyebrow">FAQ</p><h2 class="serif mt-5 text-[clamp(2.5rem,5vw,4.5rem)] leading-tight">桜について<br/>知っておきたい。</h2><p class="mt-6 text-sm leading-7 text-ink-soft">見頃や夜桜、桜まつりについてまとめました。</p>
+      </div>
+      <div class="border-t border-ink/20">
+        {faqs.map((item, index) => (
+          <details class="group border-b border-ink/20 py-1">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left"><span class="flex items-baseline gap-4"><span class="serif text-sm text-vermilion">Q{String(index + 1).padStart(2, "0")}</span><strong class="text-sm leading-6 sm:text-base">{item.q}</strong></span><span class="text-2xl font-light transition group-open:rotate-45">＋</span></summary>
+            <p class="pb-7 pl-12 pr-8 text-sm leading-8 text-ink-soft">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</SubpageLayout>

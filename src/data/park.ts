@@ -18,8 +18,8 @@ export const park = {
 // 谷歌地图用户评价（仅页面展示，不写入 JSON-LD）；评分与评价数同步自 Google Maps
 export const reviews = {
   rating: 4.0,
-  count: 1606,
-  syncedAt: "2026年9月",
+  count: 1607,
+  syncedAt: "2026年10月",
   sourceName: "Google Maps",
   mapsUrl: "https://maps.app.goo.gl/ATqkEPxrANJFKpYS9",
 } as const;
@@ -51,6 +51,8 @@ export const parking = [
     accessible: "身障者用3台",
     bus: "大型バス4台",
     walk: "弁天湖まで約2分",
+    entrance: "国道128号「茂原公園」交差点からすぐ。園の正面入口にあたります。",
+    bestFor: "初めての来園・車いす・ベビーカー・桜の満開期",
   },
   {
     name: "第2駐車場",
@@ -59,6 +61,8 @@ export const parking = [
     accessible: "身障者用2台",
     bus: "大型バス3台",
     walk: "弁天湖まで約8分",
+    entrance: "第1駐車場の北側、第2広場に近い位置にあります。",
+    bestFor: "ゆっくり歩きたい方・団体のバス",
   },
   {
     name: "中部駐車場",
@@ -67,6 +71,8 @@ export const parking = [
     accessible: "記載なし",
     bus: "利用不可",
     walk: "公園入口まで約7分",
+    entrance: "第1・第2の中間あたりの園内入口に近い、小さめの駐車場です。",
+    bestFor: "第1が満車のときの補助",
   },
 ] as const;
 
