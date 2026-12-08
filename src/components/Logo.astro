@@ -3,7 +3,7 @@ interface Props { light?: boolean; compact?: boolean }
 const { light = false, compact = false } = Astro.props;
 ---
 
-<a href="#top" class:list={["group inline-flex items-center gap-3", light ? "text-white" : "text-ink"]}>
+<a href="/" class:list={["group inline-flex items-center gap-3", light ? "text-white" : "text-ink"]}>
   <svg viewBox="0 0 56 56" class="h-11 w-11 shrink-0" aria-hidden="true">
     <circle cx="28" cy="28" r="26.5" fill={light ? "rgba(255,255,255,.08)" : "#f7f3ec"} stroke={light ? "rgba(255,255,255,.45)" : "rgba(38,51,47,.22)"}/>
     <path d="M10 34c8-12 28-12 36 0" fill="none" stroke="#c65a4e" stroke-width="4" stroke-linecap="round"/>
