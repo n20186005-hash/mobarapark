@@ -48,7 +48,7 @@ const schema = {
 };
 ---
 <SubpageLayout title={`${place.name}｜アクセスと見どころ｜茂原公園ガイド`}
-  description={place.intro} pathname={path} robots="noindex, follow" structuredData={schema}
+  description={place.intro} pathname={path} structuredData={schema}
   socialImage={new URL(place.photo, Astro.site).href} socialImageAlt={place.alt}
   socialImageWidth={place.width} socialImageHeight={place.height}>
   <article class="container-site py-14 sm:py-20">

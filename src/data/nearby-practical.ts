@@ -71,7 +71,7 @@ export const practicalGuides: Record<string, PracticalGuide> = {
     "stay": "JR本納駅・茂原駅周辺",
     "tip": "本納駅から参道をたどり、まず拝殿前へ。後ろの森や墳丘は、地面へ近づくより公開範囲から木々と社殿を見渡す方が形を捉えやすい場所です。",
     "faq": [
-      "本納から鉄道で次の景点へ行くなら？",
+      "本納から鉄道で次の見どころへ行くなら？",
       "本納駅に戻って外房線で茂原へ出ると、茂原駅から藻原寺方面のバスに乗り継げます。"
     ],
     "source": "https://www.mobara-kankou.com/search/history/123.html"

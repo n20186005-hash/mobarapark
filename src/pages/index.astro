@@ -413,13 +413,13 @@ const structuredData = {
             </div>
           </div>
           <p class="mt-6 text-center text-xs leading-7 text-ink/70">
-            评分与评价数同步自谷歌地图（Google Maps）用户评价 · {reviews.syncedAt} · <a href={reviews.mapsUrl} target="_blank" rel="noreferrer" class="font-bold text-vermilion underline underline-offset-4">点击查看谷歌地图全部评价↗</a>
+            Google マップの利用者評価・口コミ件数 · {reviews.syncedAt} · <a href={reviews.mapsUrl} target="_blank" rel="noreferrer" class="font-bold text-vermilion underline underline-offset-4">Google マップで口コミを見る ↗</a>
           </p>
           <p class="mt-4 rounded-2xl bg-[#ebe5da] px-5 py-4 text-center text-[0.7rem] leading-6 text-ink/70">
-            同步自 Google 地图用户评价，同步时间 {reviews.syncedAt}；版权归原作者与 Google 地图所有
+            評価の集計は{reviews.syncedAt}時点。個別の口コミは Google マップで各投稿者の原文をご覧ください。
           </p>
           <div class="mt-6 text-center">
-            <a href={reviews.mapsUrl} target="_blank" rel="noreferrer" class="inline-flex items-center justify-center gap-3 rounded-full bg-vermilion px-7 py-4 text-xs font-bold tracking-[0.08em] text-white transition hover:bg-vermilion-dark">在谷歌地图查看全部评价 <span aria-hidden="true">↗</span></a>
+            <a href={reviews.mapsUrl} target="_blank" rel="noreferrer" class="inline-flex items-center justify-center gap-3 rounded-full bg-vermilion px-7 py-4 text-xs font-bold tracking-[0.08em] text-white transition hover:bg-vermilion-dark">Google マップで口コミを読む <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>

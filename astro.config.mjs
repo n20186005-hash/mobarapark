@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://mobarapark.com",
   output: "static",
-  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith("/nearby/") })],
+  integrations: [sitemap({ filter: (page) => new URL(page).pathname !== "/privacy/" })],
   vite: {
     plugins: [tailwindcss()],
   },
