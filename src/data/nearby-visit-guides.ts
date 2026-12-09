@@ -148,7 +148,7 @@ export const visitGuides: Record<string, VisitGuide> = {
     "photoTip": "橋と対岸の木々を入れるなら、公道の通行を妨げない場所から撮ります。堤体の管理通路、水辺の柵の内側は撮影場所にしないでください。",
     "faq": {
       "question": "周遊道を一周する必要がありますか？",
-      "answer": "区間ごとに通行状況が違うため、初めてなら通れる区間だけを往復すると時間を調整しやすくなります。"
+      "answer": "現在は周遊道が閉鎖中です。再開後も、一周にこだわらず公開された区間を短く往復できます。"
     },
     "source": "https://www.water.go.jp/kanto/bouso/02dousuiro/nagara_dum.html",
     "photo": {

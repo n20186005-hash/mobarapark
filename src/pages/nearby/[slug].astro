@@ -2,22 +2,76 @@
 import SubpageLayout from '../../layouts/SubpageLayout.astro';
 import { places } from '../../data/nearby';
 import { visitGuides } from '../../data/nearby-visit-guides';
-export function getStaticPaths(){return places.map(place=>({params:{slug:place.slug},props:{place}}));}
-const {place}=Astro.props;
+import { practicalGuides } from '../../data/nearby-practical';
+
+export function getStaticPaths() {
+  return places.map(place => ({ params: { slug: place.slug }, props: { place } }));
+}
+
+const { place } = Astro.props;
 const guide = visitGuides[place.slug];
+const practical = practicalGuides[place.slug];
 const mapQuery = `${guide.destination} ${place.address}`;
 const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
-const path=`/nearby/${place.slug}/`;
-const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:place.name,description:place.intro,address:{'@type':'PostalAddress',streetAddress:place.address,addressCountry:'JP'},url:`https://mobarapark.com${path}`,image:[place.photo, ...(guide.photo ? [guide.photo.src] : [])].map(src => new URL(src, Astro.site).href),hasMap:map};
+const path = `/nearby/${place.slug}/`;
+const nearbyPlaces = places.filter(other =>
+  other.slug !== place.slug && place.area.split('・').includes(other.area),
+).slice(0, 3);
+const info = [
+  ['名称', place.name],
+  ['種別', practical.kind],
+  ['所在地', place.address],
+  ['管理・問い合わせ', place.contact],
+  ['開放・営業', practical.hours],
+  ['入場・利用料', practical.price],
+  ['駐車場', practical.parking],
+];
+const questions = [
+  ...place.faqs,
+  [guide.faq.question, guide.faq.answer],
+  practical.faq,
+  ['周辺観光と合わせるなら、どのエリアを拠点にしますか？', `${practical.stay}を滞在先の候補に。宿の地図とこのページの到着地点を見比べ、行きの経路だけでなく帰りの便か駐車場も先に決めると回りやすくなります。`],
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: place.name,
+  description: place.intro,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: place.address,
+    addressCountry: 'JP',
+  },
+  url: new URL(path, Astro.site).href,
+  image: [place.photo, ...(guide.photo ? [guide.photo.src] : [])].map(src => new URL(src, Astro.site).href),
+  hasMap: map,
+};
 ---
-<SubpageLayout title={`${place.name}｜アクセスと見どころ｜茂原公園ガイド`} description={place.intro} pathname={path} robots="noindex, follow" structuredData={schema} socialImage={new URL(place.photo,Astro.site).href} socialImageAlt={place.alt} socialImageWidth={place.width} socialImageHeight={place.height}>
+<SubpageLayout title={`${place.name}｜アクセスと見どころ｜茂原公園ガイド`}
+  description={place.intro} pathname={path} robots="noindex, follow" structuredData={schema}
+  socialImage={new URL(place.photo, Astro.site).href} socialImageAlt={place.alt}
+  socialImageWidth={place.width} socialImageHeight={place.height}>
   <article class="container-site py-14 sm:py-20">
-    <p class="text-xs font-bold tracking-widest text-vermilion">周辺を訪ねる · {place.area}</p>
-    <h1 class="serif mt-5 text-4xl sm:text-6xl">{place.name}</h1>
-    <p class="mt-6 max-w-3xl text-lg leading-9 text-ink-soft">{place.intro}</p>
-    <p class="mt-6"><a class="underline underline-offset-4" href={map}>Google マップで{place.name}を開く ↗</a></p>
-    <figure class="mt-10">
-      <img src={place.photo} width={place.width} height={place.height} alt={place.alt} class="max-h-[600px] w-full rounded-2xl object-cover" />
+    <header>
+      <p class="text-xs font-bold tracking-widest text-vermilion">周辺を訪ねる · {place.area}</p>
+      <h1 class="serif mt-5 text-4xl sm:text-6xl">{place.name}</h1>
+      <p class="mt-6 max-w-3xl text-lg leading-9 text-ink-soft">{place.intro}</p>
+      <div class="mt-5 flex max-w-4xl flex-wrap items-start gap-x-6 gap-y-3 text-sm leading-7">
+        <p><span class="font-bold">開放・営業：</span>{practical.hours}</p>
+        <a class="underline underline-offset-4" href={map}>地図で場所を見る ↗</a>
+        <a class="underline underline-offset-4" href="#reviews">Google マップの評価と口コミ</a>
+      </div>
+      {practical.notice && (
+        <aside class="mt-5 max-w-4xl rounded-xl border border-vermilion/30 bg-[#f3dedb] p-4 text-sm leading-7" aria-label="来訪前の重要なお知らせ">
+          <p>{practical.notice}</p>
+          <a class="font-bold underline underline-offset-4" href={practical.source}>管理者のお知らせ ↗</a>
+        </aside>
+      )}
+    </header>
+
+    <figure class="mt-8">
+      <img src={place.photo} width={place.width} height={place.height} alt={place.alt}
+        class="max-h-[420px] w-full rounded-2xl object-cover sm:max-h-[560px]" />
       <figcaption class="mt-3 text-xs text-ink-soft">
         写真：<a class="underline" href={place.photoPage}>{place.photoProvider ?? `${place.credit} / Wikimedia Commons`}</a>
         {!place.photoProvider && <> · <a class="underline" href={place.licenseUrl ?? 'https://creativecommons.org/licenses/by-sa/3.0/'}>{place.license ?? 'CC BY-SA 3.0'}</a></>}
@@ -25,44 +79,135 @@ const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:p
         {place.previousPhotoPage && <> · <a class="underline" href={place.previousPhotoPage}>同じ場所の別写真</a></>}
       </figcaption>
     </figure>
+
     <div class="mx-auto max-w-3xl space-y-12 py-12 leading-8">
+      <section aria-labelledby="introduction">
+        <h2 id="introduction" class="serif text-3xl">{place.name}を訪ねる</h2>
+        <p class="mt-5">{place.about}</p>
+        <div class="mt-6 grid gap-5 sm:grid-cols-2">
+          <div class="rounded-2xl border border-ink/15 p-5">
+            <h3 class="serif text-2xl">回り方のヒント</h3>
+            <p class="mt-3">{practical.tip}</p>
+          </div>
+          <div class="rounded-2xl border border-ink/15 p-5">
+            <h3 class="serif text-2xl">最初に見るところ</h3>
+            <p class="mt-3">{guide.stops[place.slug === 'nagara-dam' ? 0 : 1]}。</p>
+            <a class="mt-3 inline-block underline underline-offset-4" href="#walk">歩く順番を見る</a>
+          </div>
+        </div>
+      </section>
+
       <section id="management" class="rounded-2xl border border-ink/15 bg-[#f3ede3] p-6 sm:p-8" aria-labelledby="management-heading">
         <p class="eyebrow">管理・来訪案内</p>
         <h2 id="management-heading" class="serif mt-3 text-3xl">{place.name}について</h2>
         <p class="mt-4">{guide.management}</p>
         <a class="mt-4 inline-block underline underline-offset-4" href={place.official}>公式の利用案内 ↗</a>
       </section>
-            <section aria-labelledby="landscape">
-        <h2 id="landscape" class="serif text-3xl">歴史と見どころ</h2>
-        <p class="mt-5">{place.about}</p>
-        {place.details && <p class="mt-4">{place.details}</p>}
-        <p class="mt-4">{guide.context}</p>
-        <a class="mt-4 inline-block underline underline-offset-4" href={guide.source}>現地の背景と案内を確認する ↗</a>
+
+      <section aria-labelledby="basic-info">
+        <h2 id="basic-info" class="serif text-3xl">基本情報</h2>
+        <dl class="mt-5 divide-y divide-ink/10 border-y border-ink/10">
+          {info.map(([label, value]) => (
+            <div class="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:gap-4">
+              <dt class="font-bold">{label}</dt><dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
-      <section aria-labelledby="basic-info"><h2 id="basic-info" class="serif text-3xl">基本情報</h2><dl class="mt-5 divide-y divide-ink/10 border-y border-ink/10"><div class="py-4"><dt class="font-bold">所在地</dt><dd>{place.address}</dd></div><div class="py-4"><dt class="font-bold">問い合わせ先</dt><dd>{place.contact}</dd></div><div class="py-4"><dt class="font-bold">施設の案内</dt><dd><a class="underline underline-offset-4" href={place.official}>公式の案内を見る ↗</a></dd></div></dl></section>
-      <section><h2 class="serif text-3xl">訪ね方</h2><p class="mt-5">{place.access}</p><p class="mt-4">所在地：{place.address}</p><p class="mt-4">{place.visitorNotice ?? "宗教施設のため、境内の掲示を守り、参拝者に配慮しましょう。"}</p></section>
+
+      <section class="grid gap-6 sm:grid-cols-2" aria-label="開放時間と料金">
+        <div class="rounded-2xl border border-ink/15 p-5">
+          <h2 class="serif text-2xl">開放時間・営業日</h2>
+          <p class="mt-3">{practical.hours}</p>
+          <a class="mt-3 inline-block underline underline-offset-4" href={practical.source}>営業時間の案内 ↗</a>
+        </div>
+        <div class="rounded-2xl border border-ink/15 p-5">
+          <h2 class="serif text-2xl">入場・利用料金</h2>
+          <p class="mt-3">{practical.price}</p>
+          <a class="mt-3 inline-block underline underline-offset-4" href={practical.source}>施設の料金案内 ↗</a>
+        </div>
+      </section>
+
+      <section id="access" aria-labelledby="access-heading">
+        <h2 id="access-heading" class="serif text-3xl">交通と到着口</h2>
+        <p class="mt-5">{place.access}</p>
+        <p class="mt-3"><strong>駐車：</strong>{practical.parking}</p>
+        <a class="mt-4 inline-block underline underline-offset-4" href={map}>{place.name}を地図で探す ↗</a>
+      </section>
+
+      <section aria-labelledby="landscape">
+        <h2 id="landscape" class="serif text-3xl">歴史・建築と景観</h2>
+        <p class="mt-5">{guide.context}</p>
+        {place.details && <p class="mt-4">{place.details}</p>}
+        <a class="mt-4 inline-block underline underline-offset-4" href={guide.source}>歴史と現地案内を読む ↗</a>
+      </section>
+
       <section aria-labelledby="walk">
-        <h2 id="walk" class="serif text-3xl">到着してからの歩き方</h2>
+        <h2 id="walk" class="serif text-3xl">{place.slug === 'nagara-dam' ? '再開後の歩き方' : '到着してからの歩き方'}</h2>
+        {place.slug === 'nagara-dam' && <p class="mt-4 font-bold">この順路は再開後の参考です。閉鎖中はダム施設、遊歩道、駐車場に入らないでください。</p>}
         <ol class="mt-5 list-decimal space-y-3 pl-6 marker:font-bold marker:text-vermilion">
           {guide.stops.map(stop => <li>{stop}</li>)}
         </ol>
       </section>
+
+      <section aria-labelledby="visitor-note">
+        <h2 id="visitor-note" class="serif text-3xl">見学時の注意</h2>
+        <p class="mt-5">{place.visitorNotice ?? '境内は参拝の場です。現地の掲示に従い、参拝者や行事の動線を空けてください。'}</p>
+      </section>
+
       <section aria-labelledby="photography">
         <h2 id="photography" class="serif text-3xl">写真を撮る場所</h2>
         <p class="mt-5">{guide.photoTip}</p>
         {guide.photo && (
           <figure class="mt-6">
-            <img src={guide.photo.src} alt={guide.photo.alt} width={guide.photo.width} height={guide.photo.height} loading="lazy" decoding="async" class="w-full rounded-2xl" />
+            <img src={guide.photo.src} alt={guide.photo.alt} width={guide.photo.width}
+              height={guide.photo.height} loading="lazy" decoding="async" class="w-full rounded-2xl" />
             <figcaption class="mt-2 text-sm text-ink-soft">
               {guide.photo.alt} · <a class="underline" href={guide.photo.source}>写真掲載元：ちば観光ナビ</a>
             </figcaption>
           </figure>
         )}
       </section>
-      <section><h2 class="serif text-3xl">地図と口コミ</h2><p class="mt-5">訪問前に場所と最新の口コミを確認できます。地図を開いたら、名称と所在地を照らし合わせてください。</p><a class="mt-4 inline-block underline underline-offset-4" href={map}>Google マップで{place.name}を探す ↗</a></section>
-      <section><h2 class="serif text-3xl">よくある質問</h2>{[...place.faqs, [guide.faq.question, guide.faq.answer]].map(([q,a])=><div class="border-b border-ink/10 py-5"><h3 class="font-bold">{q}</h3><p class="mt-2">{a}</p></div>)}</section>
-      <p>参考：<a class="underline" href={place.source}>{place.sourceLabel ?? "千葉県の観光案内"}</a> · <a class="underline" href={place.official}>公式案内</a></p>
-      <nav aria-label="周辺の案内"><a class="underline" href="/nearby/">周辺の案内一覧へ</a> · <a class="underline" href="/">茂原公園ガイドへ</a></nav>
+
+      <section aria-labelledby="stay">
+        <h2 id="stay" class="serif text-3xl">宿泊の拠点</h2>
+        <p class="mt-5"><strong>{practical.stay}</strong>を起点にすると行程を組み立てやすくなります。宿からの地図を開き、朝の出発だけでなく最終の帰り便や宿の駐車条件も確認してから予約しましょう。</p>
+      </section>
+
+      <section id="reviews" aria-labelledby="reviews-heading">
+        <h2 id="reviews-heading" class="serif text-3xl">地図と口コミ</h2>
+        <p class="mt-5">Google マップで目的地と同じ名称・住所を選ぶと、評価や最近の口コミを確認できます。混み具合や写真を読むときは、投稿された季節や曜日にも目を向けてください。</p>
+        <a class="mt-4 inline-block underline underline-offset-4" href={map}>Google マップで{place.name}の評価・口コミを見る ↗</a>
+      </section>
+
+      <section aria-labelledby="faq">
+        <h2 id="faq" class="serif text-3xl">よくある質問</h2>
+        {questions.map(([question, answer]) => (
+          <div class="border-b border-ink/10 py-5">
+            <h3 class="font-bold">{question}</h3>
+            <p class="mt-2">{answer}</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="rounded-2xl border border-ink/15 p-6" aria-labelledby="arrival">
+        <h2 id="arrival" class="serif text-3xl">住所とナビ</h2>
+        <address class="mt-4 not-italic">{place.address}</address>
+        <a class="mt-3 inline-block underline underline-offset-4" href={map}>Google マップで{place.name}を開く ↗</a>
+      </section>
+
+      {nearbyPlaces.length > 0 && (
+        <section aria-labelledby="related">
+          <h2 id="related" class="serif text-3xl">同じ地域でもう一か所</h2>
+          <ul class="mt-4 space-y-2">
+            {nearbyPlaces.map(other => <li><a class="underline underline-offset-4" href={`/nearby/${other.slug}/`}>{other.name} ↗</a></li>)}
+          </ul>
+        </section>
+      )}
+      <p>参考：<a class="underline" href={place.source}>{place.sourceLabel ?? '千葉県の観光案内'}</a> · <a class="underline" href={place.official}>公式案内</a></p>
+      <nav aria-label="周辺の案内">
+        <a class="underline" href="/nearby/">周辺の案内一覧へ</a> · <a class="underline" href="/">茂原公園ガイドへ</a>
+      </nav>
     </div>
   </article>
 </SubpageLayout>
