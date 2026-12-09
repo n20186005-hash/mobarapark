@@ -3,7 +3,8 @@ import SubpageLayout from '../../layouts/SubpageLayout.astro';
 import { places } from '../../data/nearby';
 export function getStaticPaths(){return places.map(place=>({params:{slug:place.slug},props:{place}}));}
 const {place}=Astro.props;
-const map=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.name+' '+place.address)}`;
+const mapQuery = ('mapQuery' in place ? place.mapQuery : undefined) ?? `${place.name} ${place.address}`;
+const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 const path=`/nearby/${place.slug}/`;
 const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:place.name,description:place.intro,address:{'@type':'PostalAddress',streetAddress:place.address,addressCountry:'JP'},url:`https://mobarapark.com${path}`,image:new URL(place.photo,Astro.site).href,hasMap:map};
 ---
