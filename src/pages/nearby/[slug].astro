@@ -18,7 +18,7 @@ const schema={'@context':'https://schema.org','@type':'TouristAttraction',name:p
       <section><h2 class="serif text-3xl">{place.name}について</h2><p class="mt-5">{place.about}</p><p class="mt-4">{place.details}</p></section>
       <section><h2 class="serif text-3xl">訪ね方</h2><p class="mt-5">{place.access}</p><p class="mt-4">所在地：{place.address}</p><p class="mt-4">参拝や行事の案内は<a class="underline" href={place.official}>施設の公式案内</a>をご覧ください。宗教施設のため、境内の掲示を守り、参拝者に配慮しましょう。</p></section>
       <section><h2 class="serif text-3xl">よくある質問</h2>{place.faqs.map(([q,a])=><div class="border-b border-ink/10 py-5"><h3 class="font-bold">{q}</h3><p class="mt-2">{a}</p></div>)}</section>
-      <p>参考：<a class="underline" href={place.source}>千葉県の観光案内</a> · <a class="underline" href={place.official}>公式案内</a></p>
+      <p>参考：<a class="underline" href={place.source}>{"sourceLabel" in place ? place.sourceLabel : "千葉県の観光案内"}</a> · <a class="underline" href={place.official}>公式案内</a></p>
       <nav aria-label="周辺の案内"><a class="underline" href="/nearby/">周辺の案内一覧へ</a> · <a class="underline" href="/">茂原公園ガイドへ</a></nav>
     </div>
   </article>
