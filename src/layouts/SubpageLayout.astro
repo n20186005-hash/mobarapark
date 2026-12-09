@@ -7,14 +7,15 @@ interface Props {
   title: string;
   description: string;
   pathname: string;
+  robots?: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
   socialImage?: string; socialImageAlt?: string; socialImageWidth?: number; socialImageHeight?: number;
 }
 
-const { title, description, pathname, structuredData, socialImage, socialImageAlt, socialImageWidth, socialImageHeight } = Astro.props;
+const { title, description, pathname, robots, structuredData, socialImage, socialImageAlt, socialImageWidth, socialImageHeight } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} pathname={pathname} structuredData={structuredData} socialImage={socialImage} socialImageAlt={socialImageAlt} socialImageWidth={socialImageWidth} socialImageHeight={socialImageHeight}>
+<BaseLayout title={title} description={description} pathname={pathname} robots={robots} structuredData={structuredData} socialImage={socialImage} socialImageAlt={socialImageAlt} socialImageWidth={socialImageWidth} socialImageHeight={socialImageHeight}>
   <Header />
   <main id="main-content">
     <slot />

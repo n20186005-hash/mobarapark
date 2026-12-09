@@ -1,12 +1,25 @@
 ---
 import SubpageLayout from '../../layouts/SubpageLayout.astro';
 import { places } from '../../data/nearby';
+
+const areas = [...new Set(places.map(place => place.area))];
 ---
-<SubpageLayout title="茂原・長生の周辺案内｜茂原公園ガイド" description="茂原市や長生地域の寺社と海岸を訪ねる周辺案内。" pathname="/nearby/">
-  <section class="container-site py-16"><p class="text-xs font-bold tracking-widest text-vermilion">NEARBY</p><h1 class="serif mt-5 text-4xl sm:text-5xl">茂原・長生を訪ねる</h1><p class="mt-6 leading-8">茂原・長生の寺社や太平洋を望む海岸をご案内します。</p><div class="mt-10 grid gap-5 sm:grid-cols-2"><a class="rounded-2xl border border-ink/15 p-8 hover:border-vermilion" href="/nearby/sogenji/"><h2 class="serif text-2xl">藻原寺</h2><p class="mt-3">茂原市 · 山門と石仏を訪ねる →</p></a><a class="rounded-2xl border border-ink/15 p-8 hover:border-vermilion" href="/nearby/tamasaki-jinja/"><h2 class="serif text-2xl">玉前神社</h2><p class="mt-3">一宮町 · 上総国一之宮を訪ねる →</p></a><a class="rounded-2xl border border-ink/15 p-8 hover:border-vermilion" href="/nearby/chofukujuji/"><h2 class="serif text-2xl">長福寿寺</h2><p class="mt-3">長南町 · 本堂と境内を訪ねる →</p></a><a class="rounded-2xl border border-ink/15 p-8 hover:border-vermilion" href="/nearby/kasamori-kannon/"><h2 class="serif text-2xl">笠森観音</h2><p class="mt-3">長南町 · 観音堂と自然林を訪ねる →</p></a><a class="rounded-2xl border border-ink/15 p-8 hover:border-vermilion" href="/nearby/tachibana-jinja/"><h2 class="serif text-2xl">橘樹神社</h2><p class="mt-3">茂原市 · 本納の神社を訪ねる →</p></a><a class="rounded-2xl border border-ink/15 p-8 hover:border-vermilion" href="/nearby/tsurigasaki-beach/"><h2 class="serif text-2xl">釣ヶ崎海岸</h2><p class="mt-3">一宮町 · 鳥居とサーフィン会場を訪ねる →</p></a>{places.slice(6).map(place => (
-      <a class="rounded-2xl border border-ink/15 p-8 hover:border-vermilion" href={`/nearby/${place.slug}/`}>
-        <h2 class="serif text-2xl">{place.name}</h2>
-        <p class="mt-3">{place.area} · {place.intro}</p>
-      </a>
-    ))}</div></section>
+<SubpageLayout title="茂原・長生と九十九里の周辺案内｜茂原公園ガイド" description="茂原・長生と九十九里の寺社、海辺、公園、庭園を地域別に探せます。" pathname="/nearby/" robots="noindex, follow">
+  <section class="container-site py-16">
+    <p class="text-xs font-bold tracking-widest text-vermilion">NEARBY</p>
+    <h1 class="serif mt-5 text-4xl sm:text-5xl">茂原・長生と九十九里を訪ねる</h1>
+    <p class="mt-6 leading-8">寺社や里山、海辺の見どころを地域ごとにご案内します。</p>
+    {areas.map(area => (
+      <section class="mt-12">
+        <h2 class="serif text-3xl">{area}</h2>
+        <div class="mt-5 grid gap-5 sm:grid-cols-2">
+          {places.filter(place => place.area === area).map(place => (
+            <a class="rounded-2xl border border-ink/15 p-8 hover:border-vermilion" href={`/nearby/${place.slug}/`}>
+              <h3 class="serif text-2xl">{place.name}</h3><p class="mt-3">{place.intro}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </section>
 </SubpageLayout>

@@ -1,4 +1,34 @@
-export const places = [
+import { additionalPlaces, replacementPhotos } from './nearby-expansion';
+
+interface NearbyPlace {
+  slug: string;
+  name: string;
+  area: string;
+  address: string;
+  intro: string;
+  about: string;
+  details: string;
+  access: string;
+  contact: string;
+  official: string;
+  source: string;
+  sourceLabel?: string;
+  mapQuery?: string;
+  visitorNotice?: string;
+  photo: string;
+  photoPage: string;
+  photoProvider?: string;
+  credit: string;
+  license?: string;
+  licenseUrl?: string;
+  previousPhotoPage?: string;
+  width: number;
+  height: number;
+  alt: string;
+  faqs: string[][];
+}
+
+const existingPlaces: NearbyPlace[] = [
   {slug:'sogenji', contact:'藻原寺（寺務の案内）', name:'藻原寺', area:'茂原市', address:'千葉県茂原市茂原1201', intro:'茂原の地名にもつながる日蓮宗の寺院。山門と石仏を訪ね、まちの歴史に触れる。', about:'藻原寺は日蓮宗の寺院です。千葉県の案内によれば、寺号の「藻原」は「茂原」の地名の由来となっています。現在も祈りの場として大切にされている境内です。', details:'白い多宝塔式の山門と、茂原市指定文化財の石造釈迦如来立像が見どころです。山門や堂の姿を外から眺め、参拝者や法要の妨げにならないよう静かに歩きましょう。', access:'JR茂原駅から長南方面行きバスで藻原寺停留所へ。停留所から徒歩約5分です。運行時刻は事前に確認してください。', official:'https://higashiminobu.sougenji.nichiren-shu.jp/', source:'https://www.pref.chiba.lg.jp/kc-hkazusa/kankou/index.html', photo:'/images/nearby/sogenji.webp', photoPage:'https://commons.wikimedia.org/wiki/File:SogenjiSanmon20120819.jpg', credit:'三人日', width:1050,height:1400, alt:'藻原寺の白い山門', faqs:[['どこにありますか？','千葉県茂原市茂原1201です。地図で藻原寺を指定して向かいましょう。'],['電車とバスで行けますか？','JR茂原駅から長南方面行きバスを利用し、藻原寺停留所から徒歩約5分です。'],['何を見るとよいですか？','多宝塔式の山門と、市指定文化財の石造釈迦如来立像に注目してみてください。'],['茂原という地名と関係がありますか？','千葉県は、寺号の藻原が茂原の由来と紹介しています。'],['参拝時に気をつけることは？','法要や参拝の妨げにならないよう静かに過ごし、立入や撮影の案内に従ってください。'],['茂原公園と一緒に訪ねられますか？','近接していますが、公園は立入制限中です。再開状況を茂原市の公式発表で確認してください。']]},
   {slug:'tamasaki-jinja', contact:'玉前神社（社務所）', name:'玉前神社', area:'一宮町', address:'千葉県長生郡一宮町一宮3048', intro:'上総国一之宮の社殿と、長生地域に伝わる神楽を訪ねる。', about:'玉前神社は一宮町にある神社で、玉依姫命をお祀りしています。千葉県の観光案内では、平安時代の文献にも記される上総国一之宮として紹介されています。', details:'黒漆塗りの権現造の社殿は千葉県指定有形文化財です。上総神楽は県の無形民俗文化財で、神社の祭礼などで奉納されています。参道から境内へ進み、社殿を正面から拝みましょう。', access:'JR外房線の上総一ノ宮駅から徒歩約8分。車では国道128号沿いです。駐車場や行事時の交通規制は神社の案内をご確認ください。', official:'https://www.tamasaki-jinja.org/contact', source:'https://maruchiba.jp/spot/detail_10313.html', photo:'/images/nearby/tamasaki-jinja.webp', photoPage:'https://commons.wikimedia.org/wiki/File:Tamasaki-jinja_Gate.jpg', credit:'ChiefHira', width:1200,height:800, alt:'玉前神社の一の鳥居と二の鳥居', faqs:[['どこにありますか？','千葉県長生郡一宮町一宮3048です。'],['最寄り駅から歩けますか？','JR外房線の上総一ノ宮駅から徒歩約8分です。'],['どなたをお祀りしていますか？','玉依姫命をお祀りしています。'],['社殿の見どころは？','黒漆塗りの権現造の社殿は千葉県指定有形文化財です。'],['上総神楽とは何ですか？','地域に伝わる神楽で、県の無形民俗文化財です。神社の祭礼などで奉納されています。'],['車で行く場合は？','国道128号沿いです。神社は駐車場を案内しています。祭礼や年末年始の規制は事前に確認してください。' ]]},
   {slug:'chofukujuji', contact:'長福寿寺（寺の公式窓口）', name:'長福寿寺', area:'長南町', address:'千葉県長生郡長南町長南969', intro:'長南町にある天台宗の寺院。境内と本堂を訪ね、地域の信仰に触れる。', about:'長福寿寺は長南町の天台宗寺院です。千葉県の観光案内は、桓武天皇の勅願により最澄が創建したと伝える寺として紹介しています。', details:'本堂の前には象の像があり、境内を訪れる目印の一つです。祈願や行事が行われる場所なので、参拝者の動線をあけ、境内の案内に従って静かに過ごしましょう。', access:'JR茂原駅からはタクシーで約15分、車では圏央道茂原長南ICから約5分です。交通や駐車の案内は出発前にご確認ください。', official:'https://choufukujuji.com/', source:'https://maruchiba.jp/spot/detail_12529.html', photo:'https://upload.wikimedia.org/wikipedia/commons/a/a2/%E9%95%B7%E7%A6%8F%E5%AF%BF%E5%AF%BA.jpg', photoPage:'https://commons.wikimedia.org/wiki/File:%E9%95%B7%E7%A6%8F%E5%AF%BF%E5%AF%BA.jpg', credit:'しんたた', license:'CC0 1.0', licenseUrl:'https://creativecommons.org/publicdomain/zero/1.0/', width:1920,height:1088, alt:'長福寿寺の外観', faqs:[['どこにありますか？','千葉県長生郡長南町長南969です。'],['茂原駅からどう行けますか？','千葉県の案内ではJR茂原駅からタクシーで約15分です。'],['車での目安は？','圏央道の茂原長南ICから約5分です。交通状況に余裕を持ってください。'],['どの宗派のお寺ですか？','天台宗の寺院です。'],['境内での見どころは？','本堂前の象の像を目印に、境内の建物を眺めながらお参りできます。'],['参拝前に確認したいことは？','参拝時間や行事の予定は変わることがあるため、寺の公式案内をご覧ください。']]},
@@ -181,4 +211,14 @@ export const places = [
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Michinoeki_Nagara.JPG"
   }
+];
+
+
+export const places: NearbyPlace[] = [
+  ...existingPlaces.map((place) => {
+    const replacement = replacementPhotos[place.slug as keyof typeof replacementPhotos];
+    if (!replacement) return place;
+    return { ...place, ...replacement, previousPhotoPage: place.photoPage };
+  }),
+  ...additionalPlaces,
 ];
