@@ -23,6 +23,12 @@ import { transport } from "../data/guide";
 import { routes } from "../data/routes";
 import { seasons, faqs } from "../data/seasons";
 import StatusNotice from "../components/StatusNotice.astro";
+import { places } from "../data/nearby";
+
+const nearbyHighlights = [
+  'sogenji', 'tamasaki-jinja', 'hattori-hydrangea',
+  'kasamori-kannon', 'nagara-dam', 'tsurigasaki-beach',
+].map(slug => places.find(place => place.slug === slug)!);
 
 const heroImageUrl = "https://upload.wikimedia.org/wikipedia/commons/3/3b/%E8%8C%82%E5%8E%9F%E5%85%AC%E5%9C%92%E6%A1%9C%E9%A2%A8%E6%99%AF.JPG";
 
@@ -148,6 +154,22 @@ const structuredData = {
     </section>
 
     <Weather />
+
+    <section id="nearby" class="section-pad scroll-mt-24" aria-label="周辺の見どころ">
+      <div class="container-site">
+        <SectionTitle eyebrow="NEARBY" title="茂原から足を延ばす" description="寺社や花の庭、里山と九十九里の海へ。景色や立ち寄り先に合わせて、周辺の行き先を探せます。" />
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {nearbyHighlights.map(place => (
+            <a class="rounded-2xl border border-ink/15 p-5 transition hover:border-vermilion sm:p-6" href={`/nearby/${place.slug}/`}>
+              <span class="text-xs font-bold text-vermilion">{place.area}</span>
+              <h3 class="serif mt-2 text-2xl">{place.name}</h3>
+              <p class="mt-2 text-sm leading-7 text-ink-soft">{place.intro}</p>
+            </a>
+          ))}
+        </div>
+        <a class="mt-7 inline-flex items-center gap-3 rounded-full border border-ink/20 px-6 py-3.5 text-sm font-bold hover:border-vermilion hover:text-vermilion" href="/nearby/">周辺{places.length}か所の案内を見る <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
     <section id="highlights" class="section-pad">
       <div class="container-site">
