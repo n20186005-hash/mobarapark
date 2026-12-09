@@ -9,6 +9,10 @@ interface Props {
   pathname?: string;
   robots?: string;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  socialImage?: string;
+  socialImageAlt?: string;
+  socialImageWidth?: number;
+  socialImageHeight?: number;
 }
 
 const {
@@ -17,11 +21,12 @@ const {
   pathname = Astro.url.pathname,
   robots = "index, follow",
   structuredData,
+  socialImage, socialImageAlt, socialImageWidth, socialImageHeight,
 } = Astro.props;
 
 const ogImage = await getImage({ src: heroImage, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 82 });
 const canonical = new URL(pathname, Astro.site);
-const ogUrl = new URL(ogImage.src, Astro.site);
+const ogUrl = new URL(socialImage ?? ogImage.src, Astro.site);
 ---
 
 <!doctype html>
@@ -46,9 +51,9 @@ const ogUrl = new URL(ogImage.src, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="桜の季節、高台から見下ろす茂原公園の弁天湖と朱色の弁天橋" />
+    <meta property="og:image:width" content={String(socialImageWidth ?? 1200)} />
+    <meta property="og:image:height" content={String(socialImageHeight ?? 630)} />
+    <meta property="og:image:alt" content={socialImageAlt ?? "桜の季節、高台から見下ろす茂原公園の弁天湖と朱色の弁天橋"} />
     <meta name="twitter:card" content="summary_large_image" />
     {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
