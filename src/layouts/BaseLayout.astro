@@ -8,6 +8,7 @@ interface Props {
   description?: string;
   pathname?: string;
   robots?: string;
+  analytics?: boolean;
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
   socialImage?: string;
   socialImageAlt?: string;
@@ -20,6 +21,7 @@ const {
   description = "千葉県茂原市の茂原公園を歩くための旅行ガイド。弁天湖と弁天橋、桜の見頃と花見、散策コース、駐車場、子ども向け施設、季節の花を写真と地図で案内します。",
   pathname = Astro.url.pathname,
   robots = "index, follow",
+  analytics = true,
   structuredData,
   socialImage, socialImageAlt, socialImageWidth, socialImageHeight,
 } = Astro.props;
@@ -59,13 +61,24 @@ const ogUrl = new URL(socialImage ?? ogImage.src, Astro.site);
     <meta property="og:image:alt" content={socialImageAlt ?? "桜の季節、高台から見下ろす茂原公園の弁天湖と朱色の弁天橋"} />
     <meta name="twitter:card" content="summary_large_image" />
     {structuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
-    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HXM22WWPKP', { anonymize_ip: true });
-    </script>
+    {analytics && (
+      <script is:inline>
+        const { origin } = window.location;
+        if (origin === 'https://mobarapark.com' || origin === 'http://mobarapark.com') {
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function gtag() {
+            window.dataLayer.push(arguments);
+          };
+          window.gtag('js', new Date());
+          window.gtag('config', 'G-HXM22WWPKP', { anonymize_ip: true });
+
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = 'https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP';
+          document.head.appendChild(script);
+        }
+      </script>
+    )}
   </head>
   <body>
     <a href="#main-content" class="fixed left-4 top-3 z-[120] -translate-y-20 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white transition focus:translate-y-0">本文へ移動</a>

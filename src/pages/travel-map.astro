@@ -1,0 +1,114 @@
+---
+import SubpageLayout from '../layouts/SubpageLayout.astro';
+import RouteMap from '../components/RegionalRouteMap.astro';
+import { routes, faqs, transport } from '../data/travel-routes';
+
+const title = '茂原・長生の観光マップ｜九十九里まで巡る5つの日帰りコース';
+const description = '茂原駅から長生・九十九里へ。豊田川の桜、長南の森、一宮の海岸、長柄の親子旅、睦沢の里山を地図で比較し、半日の行き先を選びましょう。2027年の桜まつり会場と交通も案内します。';
+---
+<SubpageLayout title={title} description={description} pathname="/travel-map/" analytics={false}>
+  <div class="container-site py-14 sm:py-20">
+    <nav aria-label="パンくず" class="text-sm">
+      <a class="guide-link" href="/">ホーム</a><span aria-hidden="true"> / </span><a class="guide-link" href="/nearby/">周辺案内</a>
+    </nav>
+    <h1 class="serif mt-6 max-w-4xl text-balance text-4xl leading-tight sm:text-6xl">茂原・長生の観光マップ<br class="hidden sm:block" />九十九里まで巡る5つの日帰りコース</h1>
+    <p class="mt-6 max-w-3xl text-base leading-8">茂原駅から歩いて町の歴史をたどるか、車で海沿いや里山へ出るか。所要時間と地図を見比べると、半日で無理なく巡れる行き先が決まります。寺と豊田川、長南の森、九十九里浜、長柄の親子旅、睦沢の里山から一つ選びましょう。</p>
+    <aside class="closure mt-7 max-w-3xl rounded-xl border border-vermilion/30 p-5" aria-label="茂原公園の状況">
+      <p class="font-bold">5コースは茂原公園の外を巡ります。</p>
+      <p class="mt-2 leading-7">公園は2026年9月22日から全面立入禁止です。園内や弁天湖には入らず、再開は<a class="guide-link" href={transport.closure}>茂原市の発表</a>で確認してください。</p>
+    </aside>
+
+    <section class="mt-12" aria-labelledby="route-map-heading">
+      <h2 id="route-map-heading" class="serif text-3xl">5コースの位置関係</h2>
+      <div class="mt-5 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
+        <RouteMap />
+        <nav aria-label="地図の凡例とコース一覧">
+          <ol class="grid list-none gap-3 p-0">
+            {routes.map((route, index) => (
+              <li>
+                <a class="route-jump rounded-xl border border-ink/20 p-3" href={'#' + route.id}>
+                  <span class="route-number" style={{ background: route.color }}>{index + 1}</span>
+                  <span class="min-w-0">
+                    <strong>{route.theme}｜{route.title}</strong>
+                    <span class="block text-sm">{route.duration}・{route.mode}</span>
+                    <span class="route-stops">
+                      {route.points.map((point, stop) => <span>{stop + 1}. {point.name}</span>)}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section id="sakura-2027" class="closure mt-12 rounded-xl border border-vermilion/30 p-5 sm:p-8" aria-labelledby="sakura-heading">
+      <h2 id="sakura-heading" class="serif text-3xl">2027年の桜まつりは市役所周辺へ</h2>
+      <dl class="mt-5 space-y-4">
+        <div><dt class="font-bold">茂原桜まつり</dt><dd class="mt-1">3月27日（土）・28日（日）10:00〜16:00、茂原市役所周辺で開催予定。</dd></div>
+        <div><dt class="font-bold">豊田川のライトアップ</dt><dd class="mt-1">3月17日（水）〜4月11日（日）17:00〜21:00、道表橋から酒盛橋付近で点灯予定。</dd></div>
+      </dl>
+      <p class="mt-5 leading-7">JR茂原駅からは長南方面のバスで「西町」下車、市役所まで徒歩約5分が目安です。帰りの便も確認してください。閉鎖中は公園の駐車場を利用できません。車で行く場合は、会場周辺の駐車場や交通規制について主催者の当年の発表を確認してください。満開は開催日に重なるとは限らず、開花はその年の天候で前後します。</p>
+      <p class="mt-3 flex flex-wrap gap-x-5 gap-y-2"><a class="guide-link" href={transport.festival}>観光協会の開催案内</a><a class="guide-link" href={transport.cityHall}>市役所への交通案内</a><a class="guide-link" href="/sakura/">茂原公園の桜ガイド</a></p>
+    </section>
+
+    <div class="mt-14 grid gap-10">
+      {routes.map((route, index) => (
+        <section id={route.id} class="scroll-mt-32 rounded-2xl border border-ink/15 p-4 sm:p-8">
+          <header class="max-w-3xl">
+            <p class="flex items-center gap-2 text-sm font-bold"><span class="route-number" style={{ background: route.color }}>{index + 1}</span>{route.theme}｜{route.duration}・{route.mode}</p>
+            <h2 class="serif mt-3 text-3xl sm:text-4xl">{route.title}</h2>
+            <p class="mt-3 font-bold leading-7">{route.area}</p>
+            <p class="mt-3 leading-7">{route.lead}</p>
+          </header>
+          <ol class="mt-6 grid list-none gap-3 p-0 md:grid-cols-3">
+            {route.points.map((point, pointIndex) => (
+              <li class="stop rounded-xl p-4">
+                <h3 class="text-lg font-bold leading-snug"><span class="mr-2" aria-hidden="true">{pointIndex + 1}.</span><a class="guide-link" href={point.href}>{point.name}</a></h3>
+                <p class="mt-2 text-sm font-bold">{point.stay}</p>
+                <p class="mt-3 text-sm leading-7">{point.access}</p>
+                <p class="mt-2 text-sm leading-7">{point.visit}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="mt-5 max-w-3xl leading-7">{route.advice}</p>
+          <p class="mt-3 max-w-3xl leading-7">{route.booking}</p>
+          <p class="mt-2"><a class="guide-link" href={route.source}>{route.sourceLabel}</a></p>
+        </section>
+      ))}
+    </div>
+
+    <section class="mt-14 max-w-4xl" aria-labelledby="tips-heading">
+      <h2 id="tips-heading" class="serif text-3xl">出かける前に</h2>
+      <dl class="mt-5 grid gap-x-8 gap-y-5 leading-7 sm:grid-cols-2">
+        <div><dt class="font-bold">混雑を避ける</dt><dd>桜の週末は昼前に川沿いへ。日没後の点灯が目当てなら帰りの便を先に確認し、平日も候補に。曇天で眺望が乏しい日は長南の尾根を短縮できます。</dd></div>
+        <div><dt class="font-bold">交通と予約</dt><dd>乗車前に<a class="guide-link" href={transport.rail}>JR東日本の時刻表</a>と<a class="guide-link" href={transport.bus}>小湊鐵道バス</a>を確認。時間は移動と休憩を含む目安です。長柄の体験は希望日が決まったら公式の受付状況を確認してください。</dd></div>
+        <div><dt class="font-bold">持ち物と支払い</dt><dd>小銭や少額紙幣、充電器、地図と予約の控えを準備。海外からは旅券・入国条件と旅行保険を確認し、通信が切れても見られるよう経路を端末に保存します。</dd></div>
+        <div><dt class="font-bold">天候と現地の案内</dt><dd><a class="guide-link" href={transport.weather}>気象庁の千葉県予報</a>を出発前に確認。海岸の避難表示や、寺社の立入・撮影表示に従ってください。緊急時は消防・救急119、警察110。<a class="guide-link" href="https://www.jnto.go.jp/emergency/index.html">JNTOの緊急時案内</a></dd></div>
+      </dl>
+    </section>
+
+    <section class="mt-14 max-w-4xl" aria-labelledby="faq-heading">
+      <h2 id="faq-heading" class="serif text-3xl">よくある質問</h2>
+      <div class="mt-5 border-t border-ink/20">
+        {faqs.map(({ q, a }) => (
+          <details class="border-b border-ink/20 py-2">
+            <summary class="flex min-h-12 cursor-pointer items-center gap-3 py-2 font-bold"><span aria-hidden="true">＋</span>{q}</summary>
+            <p class="px-3 pb-3 leading-7">{a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
+</SubpageLayout>
+
+<style>
+  .closure, .stop { background: #f8f5ee; }
+  .guide-link { color: #84372a; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+  .route-jump { display: flex; align-items: center; gap: .75rem; min-height: 3rem; }
+  .route-jump:hover { background: #f8f5ee; }
+  .route-stops { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .35rem; font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
+  .route-number { display: inline-grid; flex: 0 0 auto; place-items: center; border-radius: 50%; width: 1.8rem; height: 1.8rem; color: #fff; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid #84372a; outline-offset: 3px; }
+</style>

@@ -1,0 +1,46 @@
+---
+import { routes } from '../data/travel-routes';
+const plot = {
+  culture: { points: [[220, 170], [245, 164], [250, 143]], label: '茂原市街', labelX: 212, labelY: 124 },
+  nature: { points: [[71, 210], [93, 247], [115, 264]], label: '長南', labelX: 42, labelY: 245 },
+  coast: { points: [[375, 172], [389, 215], [419, 255]], label: '九十九里浜', labelX: 369, labelY: 147 },
+  family: { points: [[122, 105], [78, 67], [164, 63]], label: '長柄', labelX: 99, labelY: 46 },
+  countryside: { points: [[197, 317], [228, 298], [271, 280]], label: '睦沢', labelX: 218, labelY: 333 },
+};
+---
+<figure class="m-0 min-w-0">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="mobara-map-title mobara-map-description" class="block h-auto w-full rounded-2xl">
+    <title id="mobara-map-title">茂原から巡る5コースの位置関係</title>
+    <desc id="mobara-map-description">北が上の概略図。中央の茂原市街には藻原寺、市役所、豊田川。北西の長柄は道の駅ながら、長柄ダム、リソルの森。南西の長南は笠森観音、野見金公園、熊野の清水。東の海岸は北から一松、一宮、釣ヶ崎。南の睦沢は妙楽寺、諏訪神社、道の駅むつざわの順です。</desc>
+    <rect width="480" height="360" fill="#f4f0e6" />
+    <path d="M364 0 Q373 45 383 86 Q391 132 407 177 Q428 232 452 265 Q470 294 480 301 V0Z" fill="#dce9e8" />
+    <path d="M364 0 Q373 45 383 86 Q391 132 407 177 Q428 232 452 265 Q470 294 480 301" fill="none" stroke="#80a3a3" stroke-width="2" />
+    <path d="M64 77 Q60 60 73 53 Q85 44 96 54 Q90 58 89 65 Q83 82 64 77" fill="#c7dddc" />
+    <path d="M233 177 Q233 153 247 143 Q261 136 261 118" fill="none" stroke="#8aaeb0" stroke-width="2" />
+    <path d="M279 40 Q275 110 289 173 Q300 210 323 238 Q339 259 351 307" fill="none" stroke="#8a8277" stroke-width="2" />
+    <g fill="#454c46" font-family="sans-serif" font-size="13">
+      <text x="300" y="94">JR外房線</text><text x="300" y="177">茂原駅</text>
+      <text x="325" y="230">上総一ノ宮駅</text><text x="425" y="95">太平洋</text>
+      <text x="26" y="38">北</text>
+    </g>
+    <path d="M32 60 V43 M26 49 L32 43 L38 49" fill="none" stroke="#454c46" stroke-width="2" />
+    <g fill="#454c46"><circle cx="288" cy="172" r="4" /><circle cx="319" cy="232" r="4" /></g>
+    {routes.map((route, index) => {
+      const { points, label, labelX, labelY } = plot[route.id as keyof typeof plot];
+      const line = points.map(([x, y]) => x + ',' + y).join(' ');
+      return (
+        <g font-family="sans-serif">
+          <text x={labelX} y={labelY} fill={route.color} font-size="15" font-weight="700">{index + 1} {label}</text>
+          <polyline points={line} fill="none" stroke={route.color} stroke-width="3" stroke-dasharray="5 5" />
+          {points.map(([x, y], stop) => (
+            <g>
+              <circle cx={x} cy={y} r="9" fill={route.color} />
+              <text x={x} y={y + 4} fill="white" text-anchor="middle" font-size="11" font-weight="700">{stop + 1}</text>
+            </g>
+          ))}
+        </g>
+      );
+    })}
+  </svg>
+  <figcaption class="mt-2 text-sm leading-6">コースと立ち寄り先の名前は凡例で確認できます。破線は位置関係を示す概略図です。道路や歩道は各スポット案内で確認してください。</figcaption>
+</figure>

@@ -9,6 +9,7 @@ const areas = [...new Set(places.map(place => place.area))];
     <p class="text-xs font-bold tracking-widest text-vermilion">NEARBY</p>
     <h1 class="serif mt-5 text-4xl sm:text-5xl">茂原・長生と九十九里を訪ねる</h1>
     <p class="mt-6 leading-8">寺社や里山、海辺の見どころを地域ごとにご案内します。</p>
+    <p class="mt-5"><a class="inline-flex min-h-12 items-center rounded-full border border-vermilion px-5 py-3 font-bold text-vermilion underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4" href="/travel-map/">地図で5つの日帰りコースを見る</a></p>
     {areas.map(area => (
       <section class="mt-12">
         <h2 class="serif text-3xl">{area}</h2>
