@@ -87,6 +87,14 @@ const description = '茂原駅から長生・九十九里へ。豊田川の桜�
         <div><dt class="font-bold">持ち物と支払い</dt><dd>小銭や少額紙幣、充電器、地図と予約の控えを準備。海外からは旅券・入国条件と旅行保険を確認し、通信が切れても見られるよう経路を端末に保存します。</dd></div>
         <div><dt class="font-bold">天候と現地の案内</dt><dd><a class="guide-link" href={transport.weather}>気象庁の千葉県予報</a>を出発前に確認。海岸の避難表示や、寺社の立入・撮影表示に従ってください。緊急時は消防・救急119、警察110。<a class="guide-link" href="https://www.jnto.go.jp/emergency/index.html">JNTOの緊急時案内</a></dd></div>
       </dl>
+      <aside class="mt-7 max-w-3xl" aria-labelledby="rail-heading">
+        <h3 id="rail-heading" class="font-bold">東京駅から茂原駅へ</h3>
+        <p class="mt-2 leading-7">乗り換えなしで向かうなら、JRの在来線特急「わかしお」が便利です。Trip.comの英語ページでは「Wakashio」と表示される列車を選び、乗車日の料金と空席をご確認ください。</p>
+        <p class="mt-2 leading-7">予約できるのは茂原駅までの列車です。駅からのバス代は別途かかります。茂原公園は通常入園無料ですが、現在は全面立入禁止です。</p>
+        <a class="rail-booking" href={'https://www.trip.com/trains/japan/route/tokyo-to-mobara/?Allianceid=7974128&SID=339403219&trip_sub1=&trip_sub3=D22888035'} rel="sponsored">東京発・茂原行きの空席を見る</a>
+        <p class="mt-2 text-sm leading-6">広告｜このリンクからTrip.comで予約すると、当サイトが紹介料を受け取る場合があります。</p>
+        <p class="text-sm leading-6">リンク先では、Trip.comのプライバシーポリシーと予約条件が適用されます。</p>
+      </aside>
     </section>
 
     <section class="mt-14 max-w-4xl" aria-labelledby="faq-heading">
@@ -111,4 +119,24 @@ const description = '茂原駅から長生・九十九里へ。豊田川の桜�
   .route-stops { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .35rem; font-size: .875rem; line-height: 1.5; overflow-wrap: anywhere; }
   .route-number { display: inline-grid; flex: 0 0 auto; place-items: center; border-radius: 50%; width: 1.8rem; height: 1.8rem; color: #fff; }
   a:focus-visible, summary:focus-visible { outline: 2px solid #84372a; outline-offset: 3px; }
+  .rail-booking {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 64px;
+    margin-top: 1rem;
+    padding: .5rem .75rem;
+    border-radius: .5rem;
+    background: #84372a;
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .rail-booking:hover { background: #68291f; }
+  @media (min-width: 640px) { .rail-booking { width: min(100%, 320px); } }
 </style>
